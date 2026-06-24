@@ -528,35 +528,13 @@ select {
   gap: 0;
 }
 
-/* ---------------------------------------------------------------------------
-   TITLE BAR STRIPES — Classic Mac OS 8/9 Platinum Pattern
-   The classic Mac window title bar combined a vertical gradient with
-   subtle horizontal stripes. We apply this to view headers, tab
-   containers, and modal title bars.
-   --------------------------------------------------------------------------- */
-
-/* Shared stripe pattern — gradient + subtle horizontal lines */
-.view-header,
-.workspace-tab-header-container,
-.modal-title {
-  background:
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0px,
-      transparent 2px,
-      rgba(0, 0, 0, 0.04) 2px,
-      rgba(0, 0, 0, 0.04) 3px
-    ),
-    linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0.15) 0%,
-      transparent 100%
-    ),
-    var(--color-base-20);
-}
+/* Striped title bars are not viable in Obsidian — the complex DOM
+   nesting inside view headers and tab containers covers any background
+   pattern. Keeping the gradient attempt as a clean solid fallback. */
 
 /* View header (the header above each pane) */
 .view-header {
+  background: var(--color-base-20);
   border-bottom: 1px solid var(--color-base-30);
   height: 36px;
   align-items: center;
@@ -567,27 +545,20 @@ select {
   font-size: var(--font-ui-medium);
 }
 
-/* Inline title — appears at top of editor in some layouts */
+.workspace-tab-header-container {
+  background: var(--color-base-20);
+  border-bottom: 1px solid var(--color-base-30);
+  padding: 0;
+}
+
+/* Inline title */
 .inline-title {
   font-family: var(--font-interface-theme);
   font-size: var(--font-ui-large);
   padding: 8px 12px;
   margin: 0;
   border-bottom: 2px solid var(--color-base-30);
-  background:
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0px,
-      transparent 2px,
-      rgba(0, 0, 0, 0.04) 2px,
-      rgba(0, 0, 0, 0.04) 3px
-    ),
-    linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0.15) 0%,
-      transparent 100%
-    ),
-    var(--color-base-20);
+  background: var(--color-base-20);
 }
 
 /* ---------------------------------------------------------------------------
