@@ -1,0 +1,1322 @@
+/* ============================================================================
+   PLATINUM — Classic Mac OS 7/8/9 Inspired Theme for Obsidian
+   ============================================================================
+
+   Inspired by the Platinum appearance manager from Mac OS 8 and 9,
+   with design roots in System 7. This theme recreates the warm gray
+   interface, beveled 3D borders, Chicago font, striped title bars, and
+   classic scrollbar aesthetics of the classic Mac OS era.
+
+   Fonts:
+   - ChicagoFLF (Robin Casberry's free revival of the Chicago bitmap font
+     by Susan Kare) — loaded via @font-face from the system7.css project.
+   - Falls back to Geneva → Helvetica Neue → system-ui.
+
+   License: MIT (theme code)
+   =========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   @font-face — ChicagoFLF (classic Mac OS Chicago bitmap font revival)
+   ---------------------------------------------------------------------------
+   ChicagoFLF is a freely distributable TrueType/woff2 font based on
+   Apple's Chicago typeface by Susan Kare. Loaded from the system7.css
+   project's CDN for reliable availability.
+   ---------------------------------------------------------------------------
+   If you prefer to install the font locally:
+   1. Download ChicagoFLF from https://github.com/opencoca/system7.css/tree/main/fonts
+   2. Install it via Font Book on macOS
+   3. The @font-face will still work, or remove it and use "ChicagoFLF" directly
+   --------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: "Chicago";
+  src: url("https://raw.githubusercontent.com/opencoca/system7.css/main/fonts/ChicagoFLF.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ===========================================================================
+   LIGHT MODE — Classic Platinum (Mac OS 8/9)
+   ===========================================================================
+   This is the primary mode. Mac OS 7 through 9 were fundamentally light
+   interfaces, so the light mode is the definitive experience.
+   Warm platinum grays with blue selection highlights.
+   =========================================================================== */
+
+.theme-light {
+  /* -----------------------------------------------------------------------
+     BASE COLORS — Platinum Gray Scale
+     Obsidian's base-00 through base-100 map: 00 = lightest (bg), 100 = text
+     These create a warm, slightly beige gray scale — not cool/cold like
+     modern macOS, but the warmer tone of classic Mac OS Platinum.
+     ----------------------------------------------------------------------- */
+  --color-base-00: #EEEEEE;  /* Lightest — main window background */
+  --color-base-05: #E6E6E6;  /* Alternate panel background */
+  --color-base-10: #DDDDDD;  /* Standard platinum — sidebar bg, modals */
+  --color-base-20: #D4D4D4;  /* Core platinum — most panel backgrounds */
+  --color-base-25: #C8C8C8;  /* Slightly darker — inactive tabs */
+  --color-base-30: #B8B8B8;  /* Borders, dividers */
+  --color-base-35: #AAAAAA;  /* Active border, pressed state bg */
+  --color-base-40: #999999;  /* Muted/disabled text, placeholder */
+  --color-base-50: #777777;  /* Secondary text */
+  --color-base-60: #555555;  /* Body text */
+  --color-base-70: #333333;  /* Strong text, headings */
+  --color-base-100:#111111;  /* Primary text (near-black) */
+
+  /* -----------------------------------------------------------------------
+     ACCENT COLOR — Classic Mac Selection Blue
+     The rich navy blue (#000080) that classic Mac OS used for selected
+     text and highlighted items. Modernized slightly for readability.
+     ----------------------------------------------------------------------- */
+  --color-accent: #000080;
+  --color-accent-1: #0000AA;
+  --color-accent-2: #0000DD;
+  --color-accent-hsl: 240 100% 25%;
+
+  /* -----------------------------------------------------------------------
+     SURFACE COLORS — Component-level backgrounds
+     These map Obsidian's semantic surface variables to the platinum palette.
+     ----------------------------------------------------------------------- */
+  --background-primary: var(--color-base-10);
+  --background-primary-alt: var(--color-base-05);
+  --background-secondary: var(--color-base-20);
+  --background-secondary-alt: var(--color-base-25);
+  --background-modifier-hover: var(--color-base-30);
+  --background-modifier-active: var(--color-base-35);
+  --background-modifier-selected: var(--color-accent);
+  --background-modifier-error: #AA0000;
+  --background-modifier-error-hover: #CC0000;
+  --background-modifier-success: #006600;
+  --background-modifier-form-field: var(--color-base-00);
+  --background-modifier-border: var(--color-base-30);
+  --background-modifier-border-hover: var(--color-base-35);
+  --background-modifier-border-focus: var(--color-base-40);
+
+  /* -----------------------------------------------------------------------
+     TEXT COLORS
+     ----------------------------------------------------------------------- */
+  --text-normal: var(--color-base-100);
+  --text-muted: var(--color-base-50);
+  --text-faint: var(--color-base-40);
+  --text-accent: var(--color-accent);
+  --text-accent-hover: var(--color-accent-2);
+  --text-error: #AA0000;
+  --text-success: #006600;
+  --text-selection: #FFFFFF;
+  --text-highlight-bg: #00008033;
+  --text-highlight-fg: inherit;
+
+  /* -----------------------------------------------------------------------
+     TYPOGRAPHY
+     The UI uses Chicago, the classic Mac OS system font (System 1 through
+     System 7.6). For Mac OS 8/9, Charcoal was default with Chicago as an
+     option — we default to Chicago for maximum retro feel.
+     The editor uses a readable serif (Iowan Old Style → Palatino) for a
+     classic publishing feel, or sans-serif for a more modern note-taking
+     experience.
+     ----------------------------------------------------------------------- */
+  --font-interface-theme: "Chicago", "Charcoal", "Geneva", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-text-theme: "Iowan Old Style", "Palatino", "Palatino Linotype", "Georgia", "Times New Roman", serif;
+  --font-monospace-theme: "Monaco", "Menlo", "SF Mono", "Consolas", "Courier New", monospace;
+  --font-smallest: 10px;
+  --font-smaller: 11px;
+  --font-small: 12px;
+  --font-ui-smaller: 11px;
+  --font-ui-small: 12px;
+  --font-ui-medium: 13px;
+  --font-ui-large: 18px;
+  --font-text-size: 15px;
+  --font-line-height: 1.5;
+
+  /* -----------------------------------------------------------------------
+     BORDERS — Beveled 3D Aesthetic
+     Classic Mac OS used beveled borders where top/left edges were lighter
+     and bottom/right edges were darker, creating an inset or outset 3D
+     effect. We define border widths and colors to achieve this look.
+     ----------------------------------------------------------------------- */
+  --border-width: 1px;
+  --border-style: solid;
+  --outline-width: 1px;
+  --outline-style: solid;
+  --divider-color: var(--color-base-30);
+  --divider-width: 1px;
+  --divider-vertical-height: 100%;
+  --ribbon-divider-color: var(--color-base-35);
+
+  /* -----------------------------------------------------------------------
+     SPACING
+     ----------------------------------------------------------------------- */
+  --size-2: 4px;
+  --size-4: 8px;
+  --size-4-5: 10px;
+  --size-6: 12px;
+  --padding-xs: 2px;
+  --padding-sm: 4px;
+  --padding-md: 8px;
+  --padding-lg: 12px;
+
+  /* -----------------------------------------------------------------------
+     TITLE BAR / NAVIGATION
+     ----------------------------------------------------------------------- */
+  --tab-outline-width: 1px;
+  --tab-outline-color: var(--color-base-30);
+  --tab-curve: 0px;
+  --tab-radius: 0px;
+  --tab-radius-active: 0px;
+
+  /* -----------------------------------------------------------------------
+     SHADOWS — Classic Mac had drop shadows on windows. We add subtle ones.
+     ----------------------------------------------------------------------- */
+  --shadow-s: 2px 2px 0px rgba(0, 0, 0, 0.2);
+  --shadow-m: 3px 3px 0px rgba(0, 0, 0, 0.25);
+  --shadow-l: 4px 4px 0px rgba(0, 0, 0, 0.3);
+  --indentation-guide-width: 1px;
+  --indentation-guide-color: var(--color-base-30);
+
+  /* -----------------------------------------------------------------------
+     RIBBON — The leftmost narrow strip in Obsidian. We style it like the
+     classic Mac OS menu bar or Apple menu area.
+     ----------------------------------------------------------------------- */
+  --ribbon-background: var(--color-base-20);
+  --ribbon-background-collapsed: var(--color-base-20);
+
+  /* -----------------------------------------------------------------------
+     SIDEBAR
+     ----------------------------------------------------------------------- */
+  --sidebar-background: var(--color-base-20);
+  --sidebar-background-hover: var(--color-base-25);
+  --sidebar-background-active: var(--color-base-30);
+
+  /* -----------------------------------------------------------------------
+     MODALS
+     ----------------------------------------------------------------------- */
+  --modal-background: var(--color-base-10);
+  --modal-border-color: var(--color-base-30);
+  --modal-border-width: 2px;
+  --modal-padding: var(--size-6);
+
+  /* -----------------------------------------------------------------------
+     INTERACTIVE COMPONENTS
+     ----------------------------------------------------------------------- */
+  --interactive-normal: var(--color-base-00);
+  --interactive-hover: var(--color-base-05);
+  --interactive-accent: var(--color-accent);
+  --interactive-accent-hover: var(--color-accent-1);
+  --interactive-accent-hsl: var(--color-accent-hsl);
+
+  /* -----------------------------------------------------------------------
+     CANVAS / GRAPH / EMBED
+     ----------------------------------------------------------------------- */
+  --background-canvas: var(--color-base-00);
+  --canvas-background: var(--color-base-00);
+  --canvas-dot-color: var(--color-base-30);
+  --canvas-dot-size: 1px;
+
+  /* -----------------------------------------------------------------------
+     MISCELLANEOUS
+     ----------------------------------------------------------------------- */
+  --link-color: var(--color-accent);
+  --link-color-hover: var(--color-accent-2);
+  --link-external-color: var(--color-accent);
+  --link-external-color-hover: var(--color-accent-2);
+  --nav-item-color-hover: var(--color-base-60);
+  --nav-item-background-hover: var(--color-base-25);
+  --nav-item-color-active: #FFFFFF;
+  --nav-item-background-active: var(--color-accent);
+  --nav-indentation-guide-width: var(--indentation-guide-width);
+  --table-header-background: var(--color-base-20);
+  --table-header-background-hover: var(--color-base-25);
+  --table-border-color: var(--color-base-30);
+  --scrollbar-bg: var(--color-base-20);
+  --scrollbar-thumb-bg: var(--color-base-35);
+  --scrollbar-active-thumb-bg: var(--color-base-40);
+  --background-native: var(--color-base-10);
+  --background-primary-low: var(--color-base-05);
+  --icon-color: var(--color-base-60);
+  --icon-color-hover: var(--color-base-100);
+  --icon-color-active: #FFFFFF;
+  --icon-color-focused: var(--color-accent);
+  --prompt-background: var(--color-base-10);
+  --prompt-border-color: var(--color-base-30);
+}
+
+
+/* ===========================================================================
+   DARK MODE — Inverted Platinum (Midnight Classic)
+   ===========================================================================
+   A dark variant that inverts the platinum palette for low-light use.
+   Maintains the beveled-border aesthetic with darker tones.
+   Based on a warm dark gray palette.
+   =========================================================================== */
+
+.theme-dark {
+  --color-base-00: #1A1A1A;  /* Darkest — main background */
+  --color-base-05: #1F1F1F;
+  --color-base-10: #242424;  /* Content background */
+  --color-base-20: #2A2A2A;  /* Sidebar background */
+  --color-base-25: #333333;
+  --color-base-30: #404040;  /* Borders */
+  --color-base-35: #505050;  /* Hover states */
+  --color-base-40: #666666;  /* Muted text */
+  --color-base-50: #888888;  /* Secondary text */
+  --color-base-60: #AAAAAA;  /* Body text */
+  --color-base-70: #CCCCCC;  /* Strong text */
+  --color-base-100:#EEEEEE;  /* Primary text (light) */
+
+  --color-accent: #6688FF;
+  --color-accent-1: #88AAFF;
+  --color-accent-2: #AACCFF;
+  --color-accent-hsl: 225 100% 70%;
+
+  --background-primary: var(--color-base-10);
+  --background-primary-alt: var(--color-base-05);
+  --background-secondary: var(--color-base-20);
+  --background-secondary-alt: var(--color-base-25);
+  --background-modifier-hover: var(--color-base-25);
+  --background-modifier-active: var(--color-base-35);
+  --background-modifier-selected: var(--color-accent);
+  --background-modifier-form-field: var(--color-base-00);
+  --background-modifier-border: var(--color-base-30);
+  --background-modifier-border-hover: var(--color-base-35);
+  --background-modifier-border-focus: var(--color-base-40);
+
+  --text-normal: var(--color-base-100);
+  --text-muted: var(--color-base-50);
+  --text-faint: var(--color-base-40);
+  --text-accent: var(--color-accent);
+  --text-accent-hover: var(--color-accent-2);
+  --text-selection: #000000;
+
+  --ribbon-background: var(--color-base-20);
+  --ribbon-background-collapsed: var(--color-base-20);
+  --sidebar-background: var(--color-base-20);
+  --modal-background: var(--color-base-10);
+  --modal-border-color: var(--color-base-30);
+  --interactive-normal: var(--color-base-20);
+  --interactive-hover: var(--color-base-25);
+  --interactive-accent: var(--color-accent);
+  --interactive-accent-hover: var(--color-accent-1);
+  --scrollbar-bg: var(--color-base-20);
+  --scrollbar-thumb-bg: var(--color-base-35);
+  --scrollbar-active-thumb-bg: var(--color-base-40);
+  --nav-item-color-active: #FFFFFF;
+  --nav-item-background-active: var(--color-accent);
+  --table-header-background: var(--color-base-20);
+  --table-border-color: var(--color-base-30);
+  --divider-color: var(--color-base-30);
+  --prompt-background: var(--color-base-10);
+  --prompt-border-color: var(--color-base-30);
+  --shadow-s: 2px 2px 0px rgba(0, 0, 0, 0.4);
+  --shadow-m: 3px 3px 0px rgba(0, 0, 0, 0.5);
+  --shadow-l: 4px 4px 0px rgba(0, 0, 0, 0.6);
+}
+
+/* ===========================================================================
+   SHARED STYLES — Applied in both light and dark mode
+   =========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   SHARED LIGHT/DARK: RADIUS VARIABLES
+   Classic Mac OS had square windows, panels, tabs, and menus — but buttons
+   were gently rounded rectangles (roundrects). We apply that distinction
+   through the variable system and explicit overrides below.
+   --------------------------------------------------------------------------- */
+
+.theme-light,
+.theme-dark {
+  /* -----------------------------------------------------------------------
+     RADIUS VARIABLES — WINDOWS SQUARE / BUTTONS ROUNDRECT
+     - Chrome elements: --radius-{s,m,l,xl} control structural UI rounding.
+       We set them low (4-6px) as a fallback, then explicitly square off
+       everything structural below.
+     - Inputs & buttons: --input-radius gives them their gentle roundrect.
+     - Toggle switches: --toggle-radius: 999px preserves the natural pill.
+     ----------------------------------------------------------------------- */
+  --radius-xs: 2px;
+  --radius-s: 4px;
+  --radius-m: 6px;
+  --radius-l: 8px;
+  --radius-xl: 12px;
+  --input-radius: 4px;
+  --toggle-radius: 999px;
+  --checkbox-radius: 2px;
+  --clickable-icon-radius: 0px;
+}
+
+/* ---------------------------------------------------------------------------
+   SQUARE EVERYTHING STRUCTURAL — Windows, Panels, Sidebars, Tabs, Menus
+   All classic Mac OS 9 chrome is perfectly right-angled.
+   --------------------------------------------------------------------------- */
+
+.workspace-split,
+.workspace-ribbon,
+.workspace-tab-header-container,
+.workspace-tab-header,
+.workspace-tab-header.is-active,
+.workspace-leaf,
+.workspace-leaf-content,
+.view-header,
+.status-bar,
+.nav-files-container,
+.nav-folder-title,
+.nav-file-title,
+.tree-item-self,
+.tree-item-self.is-active,
+.menu,
+.menu-item,
+.prompt,
+.prompt .suggestion-item,
+.modal,
+.popover,
+.popover .popover-title,
+.vertical-tab-header,
+.vertical-tab-nav-item,
+.horizontal-tab-nav-item,
+.horizontal-tab-nav-item.is-active,
+.callout,
+.callout-title,
+.markdown-embed,
+.search-result-file-match,
+.search-result-file-match:hover,
+.sidebar-toggle-button,
+.clickable-icon,
+.workspace-ribbon .clickable-icon,
+.nav-action-button,
+.view-header-nav-buttons *,
+.view-header-action,
+.workspace-drawer,
+.workspace-drawer-header,
+.workspace-drawer-header-icon,
+.workspace-drawer-header-name,
+.workspace-drawer-tab-container,
+.workspace-drawer-tab-option-item,
+.doc-container,
+.document-search-container,
+.markdown-rendered pre,
+.markdown-rendered code,
+.cm-s-obsidian span.cm-inline-code,
+.tag,
+.markdown-rendered blockquote {
+  border-radius: 0 !important;
+}
+
+/* ---------------------------------------------------------------------------
+   ROUNDRECT CONTROLS — Buttons, Inputs, Selects
+   Classic Mac OS 9 buttons were gently rounded rectangles (4px).
+   Most controls inherit --input-radius = 4px from the vars above,
+   but we add a belt-and-suspenders !important rule for consistency.
+   Note: .checkbox-container (slide toggle) is intentionally excluded —
+   it uses --toggle-radius: 999px to keep its natural pill shape.
+   --------------------------------------------------------------------------- */
+
+button:not(.clickable-icon),
+.modal button,
+.prompt button,
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="search"],
+textarea,
+select {
+  border-radius: 4px !important;
+}
+
+/* ---------------------------------------------------------------------------
+   BEVELED BORDERS — The signature classic Mac OS 3D edge
+   We simulate the beveled look by using top/left = lighter and
+   bottom/right = darker where possible, plus box-shadow layering
+   for elements that support it.
+   --------------------------------------------------------------------------- */
+
+/* All panels and containers get a subtle border */
+.workspace-split,
+.workspace-ribbon,
+.workspace-tab-header-container,
+.nav-files-container,
+.prompt,
+.modal,
+.popover,
+.menu {
+  border-width: 1px;
+}
+
+/* ---------------------------------------------------------------------------
+   SCROLLBAR — Classic Mac OS Scrollbar
+   The classic Mac scrollbar had:
+   - A gray track
+   - A thumb that filled proportionally
+   - Up/down arrows at each end (can't fully replicate in Obsidian
+     but we style what we can)
+   - Square ends (no rounding)
+   --------------------------------------------------------------------------- */
+
+.workspace-leaf-content ::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+.workspace-leaf-content ::-webkit-scrollbar-track {
+  background: var(--color-base-20);
+  border-left: 1px solid var(--color-base-30);
+}
+
+.workspace-leaf-content ::-webkit-scrollbar-thumb {
+  background: var(--color-base-35);
+  border: 1px solid var(--color-base-40);
+  border-radius: 0;
+  box-shadow:
+    inset 1px 1px 0 var(--color-base-25),
+    inset -1px -1px 0 var(--color-base-45, var(--color-base-50));
+}
+
+.workspace-leaf-content ::-webkit-scrollbar-thumb:hover {
+  background: var(--color-base-40);
+}
+
+.workspace-leaf-content ::-webkit-scrollbar-thumb:active {
+  background: var(--color-base-50);
+}
+
+/* Scrollbar corner */
+.workspace-leaf-content ::-webkit-scrollbar-corner {
+  background: var(--color-base-20);
+}
+
+/* ---------------------------------------------------------------------------
+   TITLE BAR / TABS — Classic Mac Window Chrome
+   --------------------------------------------------------------------------- */
+
+.workspace-tab-header-container {
+  background: var(--color-base-20);
+  border-bottom: 1px solid var(--color-base-30);
+  padding: 0;
+}
+
+.workspace-tab-header {
+  background: var(--color-base-25);
+  color: var(--text-muted);
+  border: 1px solid var(--color-base-30);
+  border-bottom: none;
+  margin-right: 0;
+  padding: 6px 12px;
+  font-size: var(--font-ui-small);
+  font-family: var(--font-interface-theme);
+}
+
+.workspace-tab-header.is-active {
+  background: var(--color-base-10);
+  color: var(--text-normal);
+  font-weight: bold;
+  border-bottom: 1px solid var(--color-base-10);
+  margin-bottom: -1px;
+  z-index: 1;
+  position: relative;
+}
+
+.workspace-tab-header:hover {
+  background: var(--color-base-30);
+  color: var(--text-normal);
+}
+
+/* Tab header container in sidebar */
+.workspace-tab-header-inner {
+  gap: 6px;
+}
+
+/* Sidebar left tabs */
+.workspace-tab-header-container-inner {
+  gap: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   TITLE BAR STRIPES — Classic Mac OS 8/9 Platinum Pattern
+   The classic Mac window title bar combined a vertical gradient with
+   subtle horizontal stripes. We apply this to view headers, tab
+   containers, and modal title bars.
+   --------------------------------------------------------------------------- */
+
+/* Shared stripe pattern mixin via a custom property trick */
+.view-header,
+.workspace-tab-header-container,
+.modal-title {
+  background:
+    /* Base gradient — lighter at top, slightly darker at bottom */
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-base-20) 80%, white 20%),
+      var(--color-base-20)
+    ),
+    /* Horizontal stripe overlay — subtle alternating lines */
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 2px,
+      rgba(0, 0, 0, 0.04) 2px,
+      rgba(0, 0, 0, 0.04) 3px
+    );
+}
+
+/* View header (the header above each pane) */
+.view-header {
+  border-bottom: 1px solid var(--color-base-30);
+  height: 36px;
+  align-items: center;
+}
+
+.view-header-title {
+  font-family: var(--font-interface-theme);
+  font-size: var(--font-ui-medium);
+}
+
+/* Inline title — appears at top of editor in some layouts */
+.inline-title {
+  font-family: var(--font-interface-theme);
+  font-size: var(--font-ui-large);
+  padding: 8px 12px;
+  margin: 0;
+  border-bottom: 2px solid var(--color-base-30);
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.04) 2px,
+    rgba(0, 0, 0, 0.04) 3px
+  ),
+  linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-base-20) 80%, white 20%),
+    var(--color-base-20)
+  );
+}
+
+/* ---------------------------------------------------------------------------
+   RIBBON — Leftmost sidebar / Apple Menu area
+   Functions like the classic Mac OS menu bar's left side.
+   The sidebar toggle button gets the Command (⌘) symbol to evoke the
+   classic Apple menu, with a divider line underneath.
+   --------------------------------------------------------------------------- */
+
+.workspace-ribbon {
+  background: var(--color-base-20);
+  border-right: 1px solid var(--color-base-30);
+}
+
+/* Apple menu icon — replace the default toggle icon with ⌘ */
+.workspace-ribbon .sidebar-toggle-button svg {
+  display: none;
+}
+
+.workspace-ribbon .sidebar-toggle-button::before {
+  content: "⌘";
+  font-family: "Chicago", "Geneva", sans-serif;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--text-normal);
+}
+
+/* Add Apple-menu-style divider below the icon */
+.workspace-ribbon .sidebar-toggle-button {
+  border-bottom: 1px solid var(--color-base-30);
+  margin-bottom: 4px;
+}
+
+/* Ribbon actions */
+.workspace-ribbon .clickable-icon {
+  color: var(--icon-color);
+  padding: 8px 6px;
+  margin: 0 4px;
+}
+
+.workspace-ribbon .clickable-icon:hover {
+  color: var(--icon-color-hover);
+  background: var(--background-modifier-hover);
+}
+
+/* ---------------------------------------------------------------------------
+   SIDEBAR — File Explorer, Search, etc.
+   Classic Mac window styling for the sidebar panels.
+   --------------------------------------------------------------------------- */
+
+.nav-files-container {
+  padding: 4px 0;
+}
+
+.nav-folder-title,
+.nav-file-title {
+  padding: 3px 8px;
+  border-radius: 0;
+  font-size: var(--font-ui-small);
+  margin-bottom: 0;
+}
+
+.nav-folder-title:hover,
+.nav-file-title:hover {
+  background: var(--nav-item-background-hover);
+}
+
+.nav-file-title.is-active {
+  background: var(--nav-item-background-active);
+  color: var(--nav-item-color-active);
+}
+
+/* Folder triangles */
+.tree-item-icon {
+  color: var(--icon-color);
+}
+
+/* ---------------------------------------------------------------------------
+   BUTTONS — Classic Mac Beveled Buttons
+   Mac OS buttons had a distinctive raised 3D look with:
+   - Light top/left edges
+   - Dark bottom/right edges
+   - Gray face
+   --------------------------------------------------------------------------- */
+
+button:not(.clickable-icon),
+.modal button,
+.prompt button,
+.search-result-file-match,
+.copy-search-result-container button {
+  background: var(--color-base-10);
+  border: 1px solid var(--color-base-30);
+  border-radius: 0;
+  color: var(--text-normal);
+  font-family: var(--font-interface-theme);
+  font-size: var(--font-ui-small);
+  padding: 4px 12px;
+  box-shadow:
+    inset 1px 1px 0 var(--color-base-00),
+    inset -1px -1px 0 var(--color-base-35);
+  cursor: pointer;
+  transition: none;
+}
+
+button:not(.clickable-icon):hover {
+  background: var(--color-base-05);
+  box-shadow:
+    inset 1px 1px 0 var(--color-base-00),
+    inset -1px -1px 0 var(--color-base-35);
+}
+
+button:not(.clickable-icon):active,
+button:not(.clickable-icon).mod-cta:active {
+  background: var(--color-base-30);
+  box-shadow:
+    inset 1px 1px 0 var(--color-base-35),
+    inset -1px -1px 0 var(--color-base-00);
+  transform: translateY(1px);
+}
+
+/* Primary action button */
+button.mod-cta {
+  background: var(--color-accent);
+  color: #FFFFFF;
+  border-color: var(--color-accent);
+  box-shadow:
+    inset 1px 1px 0 var(--color-accent-1),
+    inset -1px -1px 0 var(--color-accent);
+}
+
+button.mod-cta:hover {
+  background: var(--color-accent-1);
+}
+
+/* ---------------------------------------------------------------------------
+   MODALS — Classic Dialog Boxes
+   Mac OS dialogs had a thick, beveled border.
+   --------------------------------------------------------------------------- */
+
+.modal {
+  border: 2px solid var(--modal-border-color);
+  background: var(--modal-background);
+  box-shadow: var(--shadow-m);
+  border-radius: 0;
+}
+
+.modal-title {
+  font-family: var(--font-interface-theme);
+  font-size: var(--font-ui-medium);
+  text-align: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-base-30);
+  margin-bottom: 8px;
+}
+
+.modal-bg {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* Prompt (Quick Switcher / Command Palette) */
+.prompt {
+  background: var(--prompt-background);
+  border: 2px solid var(--prompt-border-color);
+  border-radius: 0;
+  box-shadow: var(--shadow-l);
+  padding: 0;
+}
+
+.prompt .prompt-input-container {
+  border-bottom: 1px solid var(--color-base-30);
+}
+
+.prompt .prompt-input {
+  background: var(--color-base-00);
+  border: none;
+  font-family: var(--font-interface-theme);
+  font-size: var(--font-ui-medium);
+}
+
+.prompt .suggestion-item {
+  border-radius: 0;
+  padding: 4px 8px;
+}
+
+.prompt .suggestion-item.is-selected {
+  background: var(--color-accent);
+  color: #FFFFFF;
+}
+
+/* ---------------------------------------------------------------------------
+   MENUS — Popup Menus
+   Like the classic Mac OS Apple menu / hierarchical menus.
+   --------------------------------------------------------------------------- */
+
+.menu {
+  background: var(--color-base-10);
+  border: 1px solid var(--color-base-30);
+  border-radius: 0;
+  box-shadow: var(--shadow-m);
+  padding: 2px 0;
+}
+
+.menu-item {
+  border-radius: 0;
+  padding: 3px 20px 3px 12px;
+  font-size: var(--font-ui-small);
+  font-family: var(--font-interface-theme);
+}
+
+.menu-item:hover {
+  background: var(--color-accent);
+  color: #FFFFFF;
+}
+
+.menu-separator {
+  border-bottom: 1px solid var(--color-base-30);
+  margin: 3px 8px;
+}
+
+/* ---------------------------------------------------------------------------
+   TOGGLES / CHECKBOXES
+   --toggle-radius: 999px is set in the shared vars above, giving the
+   track a natural pill shape. Obsidian's default CSS handles the knob
+   positioning and border-radius; we only override colors here.
+   --------------------------------------------------------------------------- */
+
+.checkbox-container {
+  background: var(--color-base-00);
+  border: 1px solid var(--color-base-30);
+  box-shadow:
+    inset 1px 1px 0 var(--color-base-30),
+    inset -1px -1px 0 var(--color-base-00);
+  transition: none;
+}
+
+.checkbox-container.is-enabled {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* Text input fields */
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="search"],
+textarea {
+  background: var(--color-base-00);
+  border: 1px solid var(--color-base-30);
+  border-radius: 0;
+  font-family: var(--font-interface-theme);
+  font-size: var(--font-ui-small);
+  box-shadow:
+    inset 1px 1px 0 var(--color-base-30),
+    inset -1px -1px 0 var(--color-base-00);
+}
+
+input[type="text"]:focus,
+input[type="search"]:focus,
+textarea:focus {
+  border-color: var(--color-accent);
+  outline: none;
+}
+
+/* Dropdown / Select */
+select {
+  background: var(--color-base-10);
+  border: 1px solid var(--color-base-30);
+  border-radius: 0;
+  font-family: var(--font-interface-theme);
+  font-size: var(--font-ui-small);
+  padding: 2px 4px;
+  box-shadow:
+    inset 1px 1px 0 var(--color-base-00),
+    inset -1px -1px 0 var(--color-base-35);
+}
+
+/* ---------------------------------------------------------------------------
+   SETTINGS — Classic Control Panel Look
+   --------------------------------------------------------------------------- */
+
+.vertical-tab-header {
+  background: var(--color-base-20);
+  border-right: 1px solid var(--color-base-30);
+}
+
+.vertical-tab-nav-item {
+  border-radius: 0;
+  padding: 6px 12px;
+  margin: 0;
+  font-family: var(--font-interface-theme);
+  font-size: var(--font-ui-small);
+}
+
+.vertical-tab-nav-item.is-active {
+  background: var(--nav-item-background-active);
+  color: var(--nav-item-color-active);
+}
+
+.vertical-tab-nav-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.horizontal-tab-nav-item {
+  border-radius: 0;
+  padding: 4px 12px;
+  margin-right: 0;
+  border: 1px solid transparent;
+  border-bottom: none;
+  font-family: var(--font-interface-theme);
+  font-size: var(--font-ui-small);
+}
+
+.horizontal-tab-nav-item.is-active {
+  border-color: var(--color-base-30);
+  border-bottom-color: var(--background-primary);
+  background: var(--background-primary);
+  margin-bottom: -1px;
+}
+
+/* ---------------------------------------------------------------------------
+   POPOVER — Hover/Reference Previews
+   --------------------------------------------------------------------------- */
+
+.popover {
+  background: var(--color-base-10);
+  border: 2px solid var(--color-base-30);
+  border-radius: 0;
+  box-shadow: var(--shadow-l);
+  font-size: var(--font-text-size);
+}
+
+.popover .popover-title {
+  font-family: var(--font-interface-theme);
+  font-size: var(--font-ui-small);
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--color-base-30);
+}
+
+/* ---------------------------------------------------------------------------
+   STATUS BAR
+   Like the classic Mac OS menu bar at the bottom — though in classic Mac
+   the menu bar was at the top. We style the status bar to feel consistent.
+   --------------------------------------------------------------------------- */
+
+.status-bar {
+  background: var(--color-base-20);
+  border-top: 1px solid var(--color-base-30);
+  color: var(--text-muted);
+  font-family: var(--font-interface-theme);
+  font-size: var(--font-ui-smaller);
+  padding: 2px 8px;
+}
+
+/* ---------------------------------------------------------------------------
+   EDITOR — Text / Reading Area
+   We want the reading experience to feel like a classic Mac document.
+   --------------------------------------------------------------------------- */
+
+.markdown-source-view,
+.markdown-reading-view {
+  background: var(--color-base-00);
+}
+
+/* Blockquotes — Classic Mac styled quote */
+blockquote {
+  border-left: 3px solid var(--color-base-30);
+  padding: 4px 12px;
+  margin: 8px 0;
+  background: var(--color-base-05);
+}
+
+/* Horizontal rule */
+hr {
+  border: none;
+  border-top: 1px solid var(--color-base-30);
+  margin: 16px 0;
+}
+
+/* Tables */
+.markdown-rendered table {
+  border-collapse: collapse;
+  border: 1px solid var(--table-border-color);
+}
+
+.markdown-rendered th {
+  background: var(--table-header-background);
+  border: 1px solid var(--table-border-color);
+  padding: 4px 8px;
+  font-family: var(--font-interface-theme);
+  font-size: var(--font-ui-small);
+  font-weight: bold;
+}
+
+.markdown-rendered td {
+  border: 1px solid var(--table-border-color);
+  padding: 4px 8px;
+}
+
+/* Code blocks — Monaco font for classic Mac developer aesthetic */
+.markdown-rendered pre,
+.markdown-rendered code,
+.cm-s-obsidian span.cm-inline-code {
+  font-family: var(--font-monospace-theme);
+  font-size: var(--font-small);
+}
+
+.markdown-rendered pre {
+  background: var(--color-base-05);
+  border: 1px solid var(--color-base-30);
+  border-radius: 0;
+  padding: 8px;
+}
+
+.markdown-rendered code {
+  background: var(--color-base-05);
+  border: 1px solid var(--color-base-25);
+  border-radius: 0;
+  padding: 1px 3px;
+}
+
+/* Headings */
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-rendered h3,
+.markdown-rendered h4,
+.markdown-rendered h5,
+.markdown-rendered h6 {
+  margin: 12px 0 6px 0;
+  line-height: 1.3;
+}
+
+.markdown-rendered h1 { border-bottom: 1px solid var(--color-base-30); padding-bottom: 4px; }
+
+/* Tags */
+.tag {
+  background: var(--color-base-20);
+  border: 1px solid var(--color-base-30);
+  border-radius: 0;
+  padding: 1px 6px;
+  font-family: var(--font-interface-theme);
+  font-size: var(--font-smaller);
+  color: var(--text-muted);
+}
+
+.tag:hover {
+  background: var(--color-accent);
+  color: #FFFFFF;
+  border-color: var(--color-accent);
+}
+
+/* Links */
+.markdown-rendered a {
+  color: var(--link-color);
+  text-decoration: underline;
+}
+
+.markdown-rendered a:hover {
+  color: var(--link-color-hover);
+}
+
+/* Selection highlight */
+::selection {
+  background: var(--color-accent);
+  color: var(--text-selection);
+}
+
+/* ---------------------------------------------------------------------------
+   GRAPH VIEW
+   --------------------------------------------------------------------------- */
+
+.graph-view.color-circle,
+.graph-view.color-fill-highlight {
+  color: var(--color-accent);
+}
+
+.graph-view.color-line {
+  color: var(--color-base-30);
+}
+
+.graph-view.color-text {
+  color: var(--text-normal);
+}
+
+.graph-view.color-fill {
+  color: var(--color-base-50);
+}
+
+.graph-view.color-fill-unresolved {
+  color: var(--color-base-40);
+}
+
+/* ---------------------------------------------------------------------------
+   TAGS VIEW / BACKLINKS
+   --------------------------------------------------------------------------- */
+
+.tree-item-self {
+  border-radius: 0;
+  padding: 3px 8px;
+}
+
+.tree-item-self.is-active {
+  background: var(--nav-item-background-active);
+  color: var(--nav-item-color-active);
+}
+
+.tree-item-self:hover {
+  background: var(--background-modifier-hover);
+}
+
+/* ---------------------------------------------------------------------------
+   CALLOUTS
+   --------------------------------------------------------------------------- */
+
+.callout {
+  background: var(--color-base-05);
+  border: 1px solid var(--color-base-30);
+  border-radius: 0;
+  margin: 8px 0;
+}
+
+.callout-title {
+  font-family: var(--font-interface-theme);
+  font-size: var(--font-ui-small);
+  font-weight: bold;
+}
+
+/* ---------------------------------------------------------------------------
+   EMBEDS / TRANSCLUSIONS
+   --------------------------------------------------------------------------- */
+
+.markdown-embed {
+  border-left: 2px solid var(--color-base-30);
+  background: var(--color-base-05);
+  padding: 4px 8px;
+}
+
+.markdown-embed-title {
+  font-family: var(--font-interface-theme);
+  font-size: var(--font-ui-small);
+}
+
+/* ---------------------------------------------------------------------------
+   SEARCH
+   --------------------------------------------------------------------------- */
+
+.search-result-file-match {
+  border: 1px solid var(--color-base-30);
+  margin: 4px 8px;
+  padding: 4px 8px;
+  box-shadow: none;
+}
+
+.search-result-file-match:hover {
+  background: var(--color-base-25);
+}
+
+.search-result-file-title {
+  font-family: var(--font-interface-theme);
+  font-size: var(--font-ui-small);
+  font-weight: bold;
+}
+
+.search-result-file-matches {
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   WORKSPACE DIVIDERS
+   --------------------------------------------------------------------------- */
+
+.workspace-leaf-resize-handle {
+  background: var(--color-base-20);
+  width: 4px;
+}
+
+.workspace-leaf-resize-handle:hover {
+  background: var(--color-base-30);
+}
+
+/* ---------------------------------------------------------------------------
+   CANVAS
+   --------------------------------------------------------------------------- */
+
+.canvas-card-menu {
+  background: var(--color-base-10);
+  border: 1px solid var(--color-base-30);
+  border-radius: 0;
+  box-shadow: var(--shadow-s);
+}
+
+.canvas-card-menu .canvas-card-menu-button {
+  border-radius: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   NOTIFICATIONS
+   --------------------------------------------------------------------------- */
+
+.notice-container {
+  background: var(--color-base-20);
+  border: 1px solid var(--color-base-30);
+  border-radius: 0;
+  box-shadow: var(--shadow-m);
+}
+
+.notice {
+  background: var(--color-base-10);
+  border-radius: 0;
+  font-family: var(--font-interface-theme);
+  padding: 4px 12px;
+}
+
+/* ---------------------------------------------------------------------------
+   TOOLTIPS
+   --------------------------------------------------------------------------- */
+
+.tooltip {
+  background: var(--color-base-20);
+  border: 1px solid var(--color-base-30);
+  border-radius: 0;
+  font-family: var(--font-interface-theme);
+  font-size: var(--font-ui-smaller);
+  padding: 3px 8px;
+  box-shadow: var(--shadow-s);
+}
+
+.tooltip .tooltip-arrow {
+  border-bottom-color: var(--color-base-30);
+}
+
+/* ---------------------------------------------------------------------------
+   RETRO FEEL — Classic Mac Textures, Icons, and Details
+   --------------------------------------------------------------------------- */
+
+/* Workspace background — extremely subtle desktop texture reminiscent
+   of the classic Mac OS desktop pattern */
+.workspace {
+  background-image:
+    radial-gradient(circle, var(--color-base-30) 0.5px, transparent 0.5px);
+  background-size: 10px 10px;
+}
+
+/* Override content panes to solid so the texture only shows as a border */
+.workspace-leaf,
+.workspace-leaf-content,
+.markdown-source-view,
+.markdown-reading-view {
+  background: var(--color-base-00);
+}
+
+/* Active file — classic Mac selection style with blue highlight */
+.nav-file-title.is-active {
+  background: var(--nav-item-background-active);
+  color: var(--nav-item-color-active);
+  border: 1px solid var(--color-accent);
+  margin: 1px 0;
+  padding: 2px 7px;
+}
+
+/* Checkboxes — classic Mac square checkbox with checkmark */
+input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--color-base-40);
+  background: var(--color-base-00);
+  cursor: pointer;
+  position: relative;
+  top: 2px;
+  box-shadow:
+    inset 1px 1px 1px rgba(0,0,0,0.15);
+}
+
+input[type="checkbox"]:checked {
+  background: var(--color-base-00);
+  border-color: var(--color-base-40);
+}
+
+input[type="checkbox"]:checked::after {
+  content: "✓";
+  position: absolute;
+  top: -3px;
+  left: 1px;
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--color-base-70);
+}
+
+/* Task list checkboxes in the editor — match the classic Mac checkbox */
+.markdown-source-view .task-list-item-checkbox,
+.markdown-reading-view .task-list-item-checkbox {
+  filter: none;
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--color-base-40);
+  border-radius: 0;
+  background: var(--color-base-00);
+  box-shadow:
+    inset 1px 1px 1px rgba(0,0,0,0.15);
+}
+
+.markdown-reading-view .task-list-item-checkbox:checked {
+  background: var(--color-base-00);
+}
+
+/* Classic Mac blue selection glow on the active line in edit mode */
+.cm-active,
+.cm-active.cm-line {
+  background: rgba(0, 0, 128, 0.06);
+}
+
+/* ---------------------------------------------------------------------------
+   PRINT PREVIEW / PDF EXPORT
+   --------------------------------------------------------------------------- */
+
+@media print {
+  body {
+    --font-text-theme: "Iowan Old Style", "Palatino", "Georgia", serif;
+    --font-interface-theme: "Iowan Old Style", "Palatino", "Georgia", serif;
+    background: white;
+  }
+
+  .theme-light,
+  .theme-dark {
+    --background-primary: #FFFFFF;
+  }
+}
